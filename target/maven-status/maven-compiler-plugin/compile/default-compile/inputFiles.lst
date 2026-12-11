@@ -1,0 +1,8 @@
+/Users/gabrielabexigaveloso/Documents/Java-Workbench/Inventory-Management/src/main/java/com/inventory/Main.java
+/Users/gabrielabexigaveloso/Documents/Java-Workbench/Inventory-Management/src/main/java/com/inventory/application/Program.java
+/Users/gabrielabexigaveloso/Documents/Java-Workbench/Inventory-Management/src/main/java/com/inventory/db/DB.java
+/Users/gabrielabexigaveloso/Documents/Java-Workbench/Inventory-Management/src/main/java/com/inventory/db/DbException.java
+/Users/gabrielabexigaveloso/Documents/Java-Workbench/Inventory-Management/src/main/java/com/inventory/model/dao/DaoFactory.java
+/Users/gabrielabexigaveloso/Documents/Java-Workbench/Inventory-Management/src/main/java/com/inventory/model/dao/ProductDAO.java
+/Users/gabrielabexigaveloso/Documents/Java-Workbench/Inventory-Management/src/main/java/com/inventory/model/dao/impl/ProductDAOimpl.java
+/Users/gabrielabexigaveloso/Documents/Java-Workbench/Inventory-Management/src/main/java/com/inventory/model/entities/Product.java

@@ -1,9 +1,11 @@
-package com.inventory.entities;
+package com.inventory.model.entities;
+
+import java.math.BigDecimal;
 
 public class Product {
     private Integer id;
     private String name;
-    private Double price;
+    private BigDecimal price;
     private Integer quantity;
 
 
@@ -11,7 +13,7 @@ public class Product {
 
     }
 
-    public Product(Integer id, String name, Double price, Integer quantity) {
+    public Product(Integer id, String name, BigDecimal price, Integer quantity) {
         this.id = id;
         this.name = name;
         this.price = price;
@@ -26,11 +28,11 @@ public class Product {
         this.name = name;
     }
 
-    public Double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(Double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 

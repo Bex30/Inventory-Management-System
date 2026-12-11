@@ -1,0 +1,8 @@
+com/inventory/model/entities/Product.class
+com/inventory/model/dao/DaoFactory.class
+com/inventory/db/DbException.class
+com/inventory/model/dao/impl/ProductDAOimpl.class
+com/inventory/application/Program.class
+com/inventory/db/DB.class
+com/inventory/Main.class
+com/inventory/model/dao/ProductDAO.class
