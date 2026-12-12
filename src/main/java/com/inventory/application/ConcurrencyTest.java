@@ -5,73 +5,60 @@ import com.inventory.model.dao.DaoFactory;
 import com.inventory.model.dao.ProductDAO;
 import com.inventory.model.entities.Product;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
 public class ConcurrencyTest {
     public static void main(String[] args) {
 
 
+        int totalThreads = 10;
+        CountDownLatch latch = new CountDownLatch(totalThreads);
+        ProductDAO productDao = DaoFactory.createProductDao();
 
-        CountDownLatch latch = new CountDownLatch(2);
-        ProductDAO Product = DaoFactory.createProductDao();
-        Product p = Product.findById(6);
-        p.setQuantity(1);
-        Product.update(p);
+        Product p = productDao.findById(6);
+        int id = p.getId();
+        p.setQuantity(5);
+        productDao.update(p);
         System.out.println(p);
 
+        List<Thread> threads = new ArrayList<>();
+        for (int i = 0; i < totalThreads; i++) {
+            Thread t = new Thread(() -> thread(latch, productDao, id));
+            threads.add(t);
+            t.start();
+        }
 
-        Thread t1 = new Thread(() -> {
-            System.out.println("Teste1");
+        for (Thread t : threads) {
             try {
-                latch.countDown();
-                latch.await();
-            }
-            catch (InterruptedException e){
+                t.join();
+            } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
-            try {
-                Product.removeStock(6, 1);
+        }
 
-                System.out.println("Sucesso!");
-            }
-            catch (DbException e){
-                e.printStackTrace();
-            }
-        });
+        p = productDao.findById(p.getId());
+        System.out.println(p);
 
-        Thread t2 = new Thread(() -> {
-            System.out.println("Teste2");
-            try {
-                latch.countDown();
-                latch.await();
-            }
-            catch (InterruptedException e){
-                Thread.currentThread().interrupt();
-            }
-            try {
-                Product.removeStock(6, 1);
+    }
 
-                System.out.println("Sucesso!");
-            }
-            catch (DbException e){
-                e.printStackTrace();
-            }
-
-        });
-
-        t1.start();
-        t2.start();
+    private static void thread(CountDownLatch latch, ProductDAO Product, Integer id){
+        System.out.println("Teste");
         try {
-            t1.join();
-            t2.join();
+            latch.countDown();
+            latch.await();
         }
         catch (InterruptedException e){
+            Thread.currentThread().interrupt();
+        }
+        try {
+            Product.removeStock(id, 1);
+
+            System.out.println("Sucesso!");
+        }
+        catch (DbException e){
             e.printStackTrace();
         }
-
-        p = Product.findById(p.getId());
-        System.out.println(p);
-
-
     }
 }
