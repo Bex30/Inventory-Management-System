@@ -1,7 +1,6 @@
 package com.inventory.model.dao;
 
-import com.inventory.db.DB;
-import com.inventory.model.dao.impl.ProductDAOimpl;
+import com.inventory.model.dao.impl.ProductDAOImpl;
 
 public class DaoFactory {
     public DaoFactory(){
@@ -9,6 +8,6 @@ public class DaoFactory {
     }
 
     public static ProductDAO createProductDao(){
-        return new ProductDAOimpl(DB.getConnection());
+        return new ProductDAOImpl();
     }
 }

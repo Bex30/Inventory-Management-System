@@ -52,6 +52,30 @@ public class Product {
         this.id = id;
     }
 
+    public void validate(){
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Nome inválido");
+        }
+
+
+        if (price == null) {
+            throw new IllegalArgumentException("Preço não pode ser nulo");
+
+        }
+        if(price != null) {
+
+            if (price.compareTo(BigDecimal.ZERO) < 0) {
+                throw new IllegalArgumentException("Preço não pode ser negativo");
+            }
+        }
+
+        if (quantity == null || quantity < 0){
+            throw new IllegalArgumentException("Insira uma quantidade válida");
+
+        }
+
+    }
+
     @Override
     public String toString() {
         return "Product{" +

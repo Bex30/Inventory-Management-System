@@ -11,4 +11,6 @@ public interface ProductDAO {
     void deleteById(Integer id);
     Product findById(Integer id);
     List<Product> findAll();
+    void addStock(Integer id, Integer quantity);
+    void removeStock(Integer id, Integer quantity);
 }

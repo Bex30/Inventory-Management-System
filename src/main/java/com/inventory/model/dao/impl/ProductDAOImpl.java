@@ -12,19 +12,19 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductDAOimpl implements ProductDAO {
+public class ProductDAOImpl implements ProductDAO {
+    Product product;
 
-    Connection conn = null;
+    public ProductDAOImpl() {
 
-    public ProductDAOimpl(Connection conn) {
-        this.conn = conn;
     }
 
     @Override
     public void insert(Product obj) {
+        obj.validate();
         PreparedStatement st = null;
 
-        try {
+        try (Connection conn = DB.getConnection()) {
             st = conn.prepareStatement(
                     "INSERT INTO product "
                             + "(name, price, quantity) VALUES "
@@ -55,9 +55,10 @@ public class ProductDAOimpl implements ProductDAO {
 
     @Override
     public void update(Product obj) {
+        obj.validate();
         PreparedStatement st = null;
 
-        try {
+        try (Connection conn = DB.getConnection()) {
             st = conn.prepareStatement(
                     "UPDATE product " +
                             "SET name = ?, price = ?, quantity = ? " +
@@ -80,7 +81,7 @@ public class ProductDAOimpl implements ProductDAO {
     public void deleteById(Integer id) {
         PreparedStatement st = null;
 
-        try {
+        try (Connection conn = DB.getConnection()) {
             st = conn.prepareStatement(
                     "DELETE FROM product " +
                             "WHERE id = ?");
@@ -98,26 +99,26 @@ public class ProductDAOimpl implements ProductDAO {
     public Product findById(Integer id) {
         PreparedStatement st = null;
         ResultSet rs = null;
-        try {
+        try (Connection conn = DB.getConnection()) {
             st = conn.prepareStatement(
                     "SELECT * FROM product WHERE id = ?");
 
             st.setInt(1, id);
             rs = st.executeQuery();
             if (rs.next()) {
-                Product p = instatianteProduct(rs);
+                Product p = instantianteProduct(rs);
                 return p;
             }
             return null;
         } catch (SQLException e) {
             throw new DbException(e.getMessage());
         } finally {
-            DB.closeStatement(st);
             DB.closeResultSet(rs);
+            DB.closeStatement(st);
         }
     }
 
-    private Product instatianteProduct(ResultSet rs) throws SQLException {
+    private Product instantianteProduct(ResultSet rs) throws SQLException {
         Product p = new Product();
         p.setId(rs.getInt("id"));
         p.setName(rs.getString("name"));
@@ -131,21 +132,78 @@ public class ProductDAOimpl implements ProductDAO {
         PreparedStatement st = null;
         ResultSet rs = null;
         List<Product> list = new ArrayList<>();
-        try {
+        try (Connection conn = DB.getConnection()) {
             st = conn.prepareStatement(
                     "Select * FROM product ");
 
             rs = st.executeQuery();
             while (rs.next()) {
-                Product p = instatianteProduct(rs);
+                Product p = instantianteProduct(rs);
                 list.add(p);
             }
             return list;
         } catch (SQLException e) {
             throw new DbException(e.getMessage());
         } finally {
-            DB.closeStatement(st);
             DB.closeResultSet(rs);
+            DB.closeStatement(st);
+        }
+    }
+
+    @Override
+    public void addStock(Integer id, Integer quantity) {
+            if (quantity == null||quantity < 1 || id == null || id < 1) {
+                throw new IllegalArgumentException("Quantidade ou Id Inválido");
+            }
+
+        PreparedStatement st = null;
+        try(Connection conn = DB.getConnection()){
+            st = conn.prepareStatement(
+                    "UPDATE product "
+                    + "SET quantity = quantity + ? "
+                    + "WHERE id = ?");
+            st.setInt(1, quantity);
+            st.setInt(2, id);
+
+            int rowsAffected = st.executeUpdate();
+            if(rowsAffected == 0){
+                throw new DbException("Produto Inexistente ou Quantidade Inválida");
+            }
+        }
+        catch (SQLException e){
+           throw new DbException(e.getMessage());
+        }
+        finally {
+            DB.closeStatement(st);
+        }
+    }
+
+    @Override
+    public void removeStock(Integer id, Integer quantity) {
+        if (quantity < 1 || id == null || id < 1){
+            throw new IllegalArgumentException("Quantidade ou Id Inválido");
+        }
+        PreparedStatement st = null;
+        try(Connection conn = DB.getConnection()) {
+            st = conn.prepareStatement(
+                    "UPDATE product "
+                            + "SET quantity = quantity - ? "
+                            + "WHERE id = ? AND quantity >= ?");
+            st.setInt(1, quantity);
+            st.setInt(2, id);
+            st.setInt(3, quantity);
+
+
+            int rowsAffected = st.executeUpdate();
+            if(rowsAffected == 0){
+                throw new DbException("Produto Inexistente ou Quantidade Inválida");
+            }
+        }
+        catch (SQLException e){
+            throw new DbException(e.getMessage());
+        }
+        finally {
+            DB.closeStatement(st);
         }
     }
 }

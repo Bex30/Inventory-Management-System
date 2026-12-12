@@ -5,27 +5,24 @@ import java.sql.*;
 
 public class DB  {
 
-    private static Connection conn = null;
 
     public static Connection getConnection(){
-        if(conn == null){
+
             try {
-               conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/inventory_management", "root", "12345678" );
+                return DriverManager.getConnection("jdbc:mysql://localhost:3306/inventory_management", "root", "12345678" );
 
             }
             catch (SQLException e){
                 throw new DbException(e.getMessage());
             }
 
-        }
-        return conn;
+
     }
 
-    public static void closeConnection(){
+    public static void closeConnection(Connection conn){
         if (conn != null) {
             try {
                 conn.close();
-                conn = null;
             } catch (SQLException e) {
                 throw new DbException(e.getMessage());
             }

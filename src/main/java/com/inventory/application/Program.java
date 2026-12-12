@@ -15,21 +15,20 @@ public class Program {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Teste!!!!!!!!!!!!!!!!!");
 
         System.out.println("=== findAll =====");
         ProductDAO product = DaoFactory.createProductDao();
-        List<Product> list = new ArrayList<>();
-        list = product.findAll();
+        List<Product> list = product.findAll();;
         for (Product p : list) {
             System.out.println(p);
         }
 
-        /*System.out.println("=== Insert =====");
-        Product newProduct = new Product(null, "Headset", new BigDecimal(140), 10);
+        System.out.println("=== Insert =====");
+        Product newProduct = new Product(null, "Teste",
+                new BigDecimal(140), 1);
         product.insert(newProduct);
         System.out.println("Done!");
-*/
+
 
         System.out.println("\n=== findbyId =====");
         Product p = product.findById(3);
@@ -42,13 +41,27 @@ public class Program {
         product.update(p);
         System.out.println("Updated!--");
 
+        /*
         System.out.println("\n=== delete =====");
-        System.out.println("Enter id for delete test: ");
+        System.out.println("Enter id for delete: ");
         int id = sc.nextInt();
         product.deleteById(id);
         System.out.println("Delete completed!");
 
-        DB.getConnection();
+        System.out.println("\n=== AddStock =====");
+        System.out.println("Enter id for add stock: ");
+           int id = sc.nextInt();
+        System.out.println("How much in " + product.findById(id).getName());
+            int quantity = sc.nextInt();
+            product.addStock(id, quantity);
+*/
+        System.out.println("\n=== RemoveStock =====");
+        System.out.print("Enter id for remove stock: ");
+        int id = sc.nextInt();
+        System.out.println("How much in " + product.findById(id).getName() + ": ");
+        int quantity = sc.nextInt();
+        product.removeStock(id, quantity);
+
     }
 }
 
